@@ -8,8 +8,8 @@ import com.dev.notes.feature_notes.domain.model.Note
 
 abstract class noteDataBase :RoomDatabase(){
 
-   // abstract val  noteDao:NoteDao
-    abstract fun  noteDao():NoteDao
+    abstract val  noteDao:NoteDao
+  //  abstract fun  noteDao():NoteDao
 }
 
 //@Database(entities = [User::class], version = 1)

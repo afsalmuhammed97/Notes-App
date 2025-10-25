@@ -6,6 +6,6 @@ import com.dev.notes.feature_notes.domain.util.OrderType
 
 data class NotesState(
     val notes:List<Note> = emptyList(),
-    val noteOrder: NoteOrder=NoteOrder.Dates(OrderType.descenting) ,
+    val noteOrder: NoteOrder=NoteOrder.Date(OrderType.Descending),
     val isOrderSectionVisible:Boolean=false
 )

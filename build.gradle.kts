@@ -6,9 +6,12 @@
 //    }
 //}
 plugins {
-    id("com.android.application") version "8.1.2" apply false
-    id("org.jetbrains.kotlin.android") version "1.8.10" apply false
-    id("com.google.dagger.hilt.android") version "2.44" apply false
+    id("com.android.application") version "8.12.2" apply false
+    id("org.jetbrains.kotlin.android") version "2.2.10" apply false
+    //id("com.google.dagger.hilt.android") version "2.57.1" apply false
    // id("com.google.dagger.hilt.android") version "2.48" apply false
-  //  id("com.google.dagger.hilt.android") version "2.51.1" apply false
+   // id("com.google.dagger.hilt.android") version "2.51.1" apply false
+    id("com.google.dagger.hilt.android") version "2.57.1" apply false
+        id("org.jetbrains.kotlin.plugin.compose") version "2.2.10" apply false
+
 }

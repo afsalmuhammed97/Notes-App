@@ -7,18 +7,28 @@ import androidx.lifecycle.viewModelScope
 import com.dev.notes.feature_notes.domain.model.Note
 import com.dev.notes.feature_notes.domain.use_case.NotesUseCases
 import com.dev.notes.feature_notes.domain.util.NoteOrder
+import com.dev.notes.feature_notes.domain.util.OrderType
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.launchIn
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class NoteViewModel @Inject constructor(private val useCases: NotesUseCases):ViewModel(){
+class NoteViewModel @Inject constructor(private val noteUseCases: NotesUseCases):ViewModel(){
 
 
     private val _state= mutableStateOf(NotesState())
     val state:State<NotesState> = _state
-    private var recentDeletedNote:Note?=null
+
+    private var recentDeletedNote:Note? = null
+
+    private var getNotesJob: Job? = null
+
+    init {
+        getNotes(NoteOrder.Date(OrderType.Descending))
+    }
     fun onEvent(event: NotesEvents){
 
         when(event){
@@ -32,13 +42,13 @@ class NoteViewModel @Inject constructor(private val useCases: NotesUseCases):Vie
             }
             is NotesEvents.DeleteNote->{
                 viewModelScope.launch {
-                    useCases.deleteNote(event.note)
-                recentDeletedNote=event.note
+                    noteUseCases.deleteNote(event.note)
+                    recentDeletedNote=event.note
                 }
             }
             is NotesEvents.RestoreNoteEvent->{
                 viewModelScope.launch {
-                 useCases.addNote(recentDeletedNote?:return@launch)
+                    noteUseCases.addNote(recentDeletedNote?:return@launch)
                     recentDeletedNote=null
                 }
             }
@@ -52,6 +62,15 @@ class NoteViewModel @Inject constructor(private val useCases: NotesUseCases):Vie
     }
 
     private fun getNotes(noteOrder: NoteOrder){
-        
+        getNotesJob?.cancel()
+        getNotesJob= noteUseCases.getNotes( noteOrder)
+            .onEach {notes ->
+                _state.value=state.value.copy(
+                   notes =  notes,
+                    noteOrder = noteOrder
+                )
+
+
+            }.launchIn(viewModelScope)
     }
 }

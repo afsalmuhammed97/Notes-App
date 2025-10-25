@@ -6,6 +6,7 @@ import com.dev.notes.feature_notes.data.repository.NoteRepositoryImpl
 import com.dev.notes.feature_notes.domain.repository.NoteRepository
 import com.dev.notes.feature_notes.domain.use_case.AddNote
 import com.dev.notes.feature_notes.domain.use_case.DeleteNote
+import com.dev.notes.feature_notes.domain.use_case.GetNote
 import com.dev.notes.feature_notes.domain.use_case.GetNotes
 import com.dev.notes.feature_notes.domain.use_case.NotesUseCases
 import dagger.Module
@@ -36,6 +37,10 @@ object AppModule {
     @Provides
     @Singleton
     fun provideUseCases(repository: NoteRepository):NotesUseCases{
-        return NotesUseCases(getNotes = GetNotes(repository), deleteNote = DeleteNote(repository), addNote = AddNote(repository))
+        return NotesUseCases(
+            getNotes = GetNotes(repository)
+            , deleteNote = DeleteNote(repository),
+            addNote = AddNote(repository),
+            getNote = GetNote(repository) )
     }
 }

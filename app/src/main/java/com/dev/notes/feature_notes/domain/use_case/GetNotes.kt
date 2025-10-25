@@ -10,24 +10,24 @@ import java.util.Locale
 
 class GetNotes(private val repository: NoteRepository) {
 
-    operator fun  invoke(noteOrder: NoteOrder=NoteOrder.Dates(OrderType.descenting)):Flow<List<Note>>{
+    operator fun  invoke(noteOrder: NoteOrder=NoteOrder.Date(OrderType.Descending)):Flow<List<Note>>{
 
         return repository.getNotes().map { notes->
 
             when(noteOrder.orderType){
-                is OrderType.ascenting->{
+                is OrderType.Ascending->{
                     when(noteOrder){
-                        is NoteOrder.Tittle->notes.sortedBy { it.tittle.toLowerCase(Locale.ROOT) }
+                        is NoteOrder.Tittle->notes.sortedBy { it.tittle. lowercase(Locale.ROOT)}
                         is NoteOrder.Color->notes.sortedBy { it.timeStamp }
-                        is NoteOrder.Dates->notes.sortedBy { it.colour }
+                        is NoteOrder.Date->notes.sortedBy { it.colour }
                     }
                 }
-                is OrderType.descenting->{
+                is OrderType.Descending->{
 
                     when(noteOrder){
-                        is NoteOrder.Tittle->notes.sortedByDescending { it.tittle.toLowerCase(Locale.ROOT) }
+                        is NoteOrder.Tittle->notes.sortedByDescending { it.tittle. lowercase(Locale.ROOT) }
                         is NoteOrder.Color->notes.sortedByDescending { it.timeStamp }
-                        is NoteOrder.Dates->notes.sortedByDescending { it.colour }
+                        is NoteOrder.Date->notes.sortedByDescending { it.colour }
                     }
 
                 }
